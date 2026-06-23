@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ayan Hasan — Soft UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #e6e9ef;
+    --bg-2: #e6e9ef;
+    --card: #e6e9ef;
+    --ink: oklch(24% 0.025 260);
+    --ink-2: oklch(38% 0.018 260);
+    --muted: oklch(58% 0.012 260);
+    --line: transparent;
+    --line-2: transparent;
+
+    --accent: oklch(58% 0.20 255);          /* royal blue */
+    --accent-2: oklch(62% 0.18 250);
+    --accent-soft: oklch(92% 0.04 255);
+    --accent-ink: oklch(50% 0.20 255);
+
+    --call: oklch(60% 0.18 150);
+    --call-soft: transparent;
+    --email: oklch(60% 0.21 25);
+    --email-soft: transparent;
+    --web: oklch(58% 0.18 250);
+    --web-soft: transparent;
+    --loc: oklch(65% 0.18 50);
+    --loc-soft: transparent;
+
+    --r-lg: 28px;
+    --r-md: 18px;
+    --r-sm: 14px;
+
+    /* Neumorphic shadows */
+    --sh-light: #ffffff;
+    --sh-dark:  #a3b1c6;
+    --neu-out:    -8px -8px 18px var(--sh-light), 8px 8px 18px rgba(163,177,198,.55);
+    --neu-out-sm: -5px -5px 12px var(--sh-light), 5px 5px 12px rgba(163,177,198,.55);
+    --neu-out-xs: -3px -3px 7px  var(--sh-light), 3px 3px 7px  rgba(163,177,198,.55);
+    --neu-in:     inset 4px 4px 10px rgba(163,177,198,.55), inset -4px -4px 10px var(--sh-light);
+    --neu-in-sm:  inset 3px 3px 7px  rgba(163,177,198,.55), inset -3px -3px 7px var(--sh-light);
+
+    --shadow-card: var(--neu-out);
+    --shadow-soft: var(--neu-out-sm);
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; }
+  body{
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.005em;
+  }
+
+  /* Top bar -------------------------------------------------- */
+  .topbar{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 24px 0;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    color: var(--ink); text-decoration:none;
+    font-weight: 800; letter-spacing: -0.02em;
+  }
+  .brand-mark{
+    width:30px; height:30px; border-radius:9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:grid; place-items:center; color:#fff; font-weight:800; font-size:14px;
+    box-shadow: 0 6px 14px -6px oklch(54% 0.21 285 / .6);
+  }
+  .brand small{ color: var(--muted); font-weight:500; font-size:12px; margin-left:2px; }
+  .tag{
+    font-size:12px; color: var(--accent-ink); background: var(--accent-soft);
+    padding: 6px 10px; border-radius: 999px; font-weight:600;
+    border:1px solid oklch(90% 0.04 285);
+  }
+
+  /* Page grid ----------------------------------------------- */
+  .page{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 22px 16px 72px;
+  }
+  @media (min-width: 720px){ .page{ padding: 28px 28px 96px; } }
+
+  .grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 960px){
+    .grid{ grid-template-columns: 380px 1fr; gap: 24px; align-items:start; }
+  }
+  @media (min-width: 1100px){
+    .grid{ grid-template-columns: 420px 1fr; }
+  }
+
+  /* Card primitives ----------------------------------------- */
+  .card{
+    background: var(--bg);
+    border: 0;
+    border-radius: var(--r-lg);
+    box-shadow: var(--neu-out);
+  }
+  .card-soft{
+    background: var(--bg);
+    border: 0;
+    border-radius: var(--r-md);
+    box-shadow: var(--neu-out-sm);
+  }
+
+  /* PROFILE PANEL ------------------------------------------- */
+  .profile{
+    position: relative;
+    padding: 26px 22px 22px;
+    overflow: hidden;
+  }
+  @media (min-width: 960px){
+    .profile{ position: sticky; top: 22px; padding: 30px 26px 24px; }
+  }
+  .profile::before{ display: none; }
+  .profile > *{ position: relative; }
+
+  .avatar-wrap{
+    display:flex; justify-content:center; padding-top: 6px;
+  }
+  .avatar{
+    position: relative;
+    width: 168px; height: 168px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 0;
+    box-shadow: var(--neu-out), inset 6px 6px 14px rgba(163,177,198,.45), inset -6px -6px 14px var(--sh-light);
+    padding: 14px;
+    overflow:hidden;
+    display:grid; place-items:center;
+  }
+  @media (min-width: 720px){ .avatar{ width: 196px; height:196px; padding: 16px; } }
+  .avatar::after{
+    content:"";
+    position:absolute; inset: 14px; border-radius: 50%;
+    box-shadow: var(--neu-in-sm);
+    pointer-events:none;
+  }
+  .avatar svg.placeholder{ width:54%; height:54%; color: oklch(60% 0.012 260); position: relative; z-index: 1; }
+  .avatar .label{
+    position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+    font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 4px 10px; border-radius: 999px;
+    box-shadow: var(--neu-out-xs);
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .status-dot{
+    position:absolute; right: 16px; bottom: 18px;
+    width: 18px; height: 18px; border-radius:50%;
+    background: var(--call);
+    box-shadow: 0 0 0 4px var(--bg), var(--neu-out-xs);
+    z-index: 2;
+  }
+
+  .identity{ text-align:center; margin-top: 18px; }
+  .name{
+    font-size: clamp(26px, 2.6vw, 32px);
+    font-weight: 800; letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .role{
+    margin-top: 6px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12.5px;
+  }
+
+  .save-btn{
+    margin: 22px auto 0;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width: 100%; max-width: 360px;
+    padding: 18px 22px;
+    border:0; cursor:pointer;
+    color: var(--accent);
+    font: 800 15px/1 "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 18px;
+    background: var(--bg);
+    box-shadow: var(--neu-out);
+    transition: box-shadow .18s ease, transform .12s ease, color .15s ease;
+  }
+  .save-btn:hover{ color: var(--accent-2); }
+  .save-btn:active{ box-shadow: var(--neu-in); transform: scale(.995); }
+  .save-btn svg{ width:18px; height:18px; }
+
+  /* socials */
+  .socials{
+    margin-top: 22px;
+    display:flex; flex-wrap: wrap; gap: 14px; justify-content:center;
+  }
+  .soc{
+    width:44px; height:44px; border-radius:50%;
+    background: var(--bg); border: 0;
+    display:grid; place-items:center;
+    color: var(--muted); text-decoration:none;
+    box-shadow: var(--neu-out-sm);
+    transition: box-shadow .18s ease, color .15s ease;
+  }
+  .soc:hover{ color: var(--accent); }
+  .soc:active{ box-shadow: var(--neu-in-sm); }
+  .soc svg{ width:18px; height:18px; }
+  .soc.more{ font-weight:700; font-size:13px; color: var(--muted); }
+
+  /* Action row (Share + Contact) */
+  .actions{
+    margin-top: 22px;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .action{
+    display:flex; align-items:center; justify-content:center; gap: 10px;
+    background: var(--bg); border: 0;
+    border-radius: 16px;
+    padding: 16px 12px;
+    color: var(--ink-2); font-weight: 700; font-size: 14px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    cursor:pointer;
+    box-shadow: var(--neu-out-sm);
+    transition: box-shadow .18s ease, color .15s ease;
+  }
+  .action:hover{ color: var(--accent); }
+  .action:active{ box-shadow: var(--neu-in-sm); }
+  .action svg{ width:18px; height:18px; color: var(--muted); }
+  .action:hover svg{ color: var(--accent); }
+
+  /* RIGHT COLUMN ------------------------------------------- */
+  .right{ display:flex; flex-direction:column; gap: 16px; }
+  @media (min-width: 960px){ .right{ gap: 22px; } }
+
+  /* Contact grid */
+  .contact-grid{
+    display:grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  @media (min-width: 560px){ .contact-grid{ grid-template-columns: 1fr 1fr; } }
+
+  .ci{
+    display:flex; align-items:center; gap: 16px;
+    padding: 18px 20px;
+    background: var(--bg);
+    border: 0;
+    border-radius: 18px;
+    box-shadow: var(--neu-out-sm);
+    text-decoration:none; color: inherit;
+    transition: box-shadow .18s ease;
+    min-width: 0;
+  }
+  .ci:active{ box-shadow: var(--neu-in-sm); }
+  .ci .ic{
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--bg);
+    display:grid; place-items:center; flex:none;
+    box-shadow: var(--neu-out-xs);
+  }
+  .ci .ic svg{ width:18px; height:18px; }
+  .ci.call .ic{ color: var(--call); }
+  .ci.email .ic{ color: var(--email); }
+  .ci.web  .ic{ color: var(--web); }
+  .ci.loc  .ic{ color: var(--loc); }
+  .ci .body{ min-width:0; }
+  .ci .k{
+    font: 600 10.5px/1 "Plus Jakarta Sans";
+    color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .ci .v{
+    margin-top: 6px;
+    font-weight: 700; letter-spacing: -0.01em; color: var(--ink);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 15.5px;
+  }
+
+  /* Section: About + Work */
+  .section{
+    background: var(--bg);
+    border: 0;
+    border-radius: var(--r-lg);
+    padding: 24px 24px 26px;
+    box-shadow: var(--neu-out);
+    position: relative;
+  }
+  @media (min-width: 720px){ .section{ padding: 26px 28px 28px; } }
+  .sec-head{
+    display:flex; align-items:center; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-head .ico{
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--bg); color: var(--accent);
+    display:grid; place-items:center;
+    box-shadow: var(--neu-out-xs);
+  }
+  .sec-head .ico svg{ width:16px; height:16px; }
+  .sec-head h2{
+    font-size: 12.5px; font-weight: 800; color: var(--muted);
+    letter-spacing: 0.20em; text-transform: uppercase; margin: 0;
+  }
+  .quote-mark{
+    position:absolute; top: 22px; right: 26px;
+    color: oklch(82% 0.005 260); font-size: 46px; line-height: 1; font-weight: 800;
+    user-select:none;
+    text-shadow: 1px 1px 2px var(--sh-light);
+  }
+  .about p{
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  /* Work history timeline */
+  .timeline{
+    display:flex; flex-direction: column; gap: 22px;
+    margin-top: 6px;
+  }
+  .job{
+    display:grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    position: relative;
+  }
+  .job .rail{
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .job .dot{
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg);
+    box-shadow: var(--neu-in-sm), inset 0 0 0 3px var(--accent);
+    margin-top: 4px;
+  }
+  .job .line{
+    flex: 1; width: 4px; background: var(--bg);
+    margin-top: 8px; border-radius: 4px;
+    box-shadow: var(--neu-in-sm);
+  }
+  .job .content{ min-width: 0; }
+  .job-head{
+    display:flex; flex-wrap: wrap; align-items:baseline; gap: 8px 14px;
+    justify-content: space-between;
+  }
+  .job-title{
+    font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin:0;
+  }
+  .job-org{
+    color: var(--ink-2); font-weight: 600; margin-top: 2px;
+  }
+  .job-date{
+    font: 700 11.5px/1 "Plus Jakarta Sans";
+    color: var(--accent); background: var(--bg);
+    border: 0;
+    padding: 8px 14px; border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: var(--neu-out-xs);
+    letter-spacing: 0.02em;
+  }
+  .job-bullets{
+    margin: 16px 0 0;
+    background: var(--bg);
+    border: 0;
+    border-radius: 16px;
+    padding: 16px 20px 16px 40px;
+    list-style: decimal;
+    color: var(--ink-2);
+    font-size: 15px; line-height: 1.85;
+    box-shadow: var(--neu-in-sm);
+  }
+  .job-bullets li{ padding-left: 4px; }
+  .job-bullets li::marker{ color: var(--muted); font-weight: 600; }
+
+  /* Footer */
+  .footer{
+    margin-top: 26px;
+    text-align: center;
+    color: var(--muted);
+    font: 500 12px/1 "Plus Jakarta Sans";
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .footer hr{
+    border: none; height:1px; background: var(--sh-dark); opacity: .35;
+    max-width: 720px; margin: 0 auto 18px;
+  }
+
+  /* Mobile-only QR sheet (under share) — kept hidden because we have desktop QR card */
+  @media (max-width: 959px){
+    .profile{ border-radius: var(--r-lg); }
+  }
+
+  /* Desktop-only Swap Contact promo card */
+  .swap-card{
+    margin-top: 22px;
+    display: none;
+    width: 100%;
+    align-items: center; gap: 14px;
+    text-align: left;
+    padding: 18px;
+    border-radius: 20px;
+    border: 0;
+    background: var(--bg);
+    box-shadow: var(--neu-out);
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: box-shadow .18s ease;
+  }
+  @media (min-width: 960px){ .swap-card{ display: flex; } }
+  .swap-card:active{ box-shadow: var(--neu-in); }
+  .swap-card-ico{
+    width: 48px; height: 48px; border-radius: 14px; flex: none;
+    background: var(--bg);
+    color: var(--accent);
+    display: grid; place-items: center;
+    box-shadow: var(--neu-out-xs);
+  }
+  .swap-card-ico svg{ width: 20px; height: 20px; }
+  .swap-card-text{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .swap-card-text .t{ font-weight: 800; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); }
+  .swap-card-text .s{ font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .swap-card-arrow{
+    width: 32px; height: 32px; border-radius: 50%; flex: none;
+    background: var(--bg);
+    display: grid; place-items: center;
+    color: var(--accent);
+    box-shadow: var(--neu-out-xs);
+  }
+  .swap-card-arrow svg{ width: 13px; height: 13px; }
+  .swap-card:hover .swap-card-arrow{ color: var(--accent-2); }
+
+  /* ====== SWAP CONTACT — floating CTA + sheet/modal ====== */
+  .swap-fab{
+    position: fixed;
+    right: 18px; bottom: 18px;
+    z-index: 60;
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 16px 20px 16px 18px;
+    border:0; cursor:pointer;
+    color: var(--accent); font: 800 14px/1 "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.04em;
+    border-radius: 999px;
+    background: var(--bg);
+    box-shadow: var(--neu-out);
+    transition: box-shadow .18s ease, color .15s ease;
+  }
+  .swap-fab:hover{ color: var(--accent-2); }
+  .swap-fab:active{ box-shadow: var(--neu-in); }
+  .swap-fab svg{ width: 18px; height:18px; }
+  .swap-fab .bn{ display:none; font-weight:600; opacity:.85; font-size:11.5px; letter-spacing:0; margin-left:-2px; color: var(--muted); }
+  @media (min-width: 480px){
+    .swap-fab{ right: 24px; bottom: 24px; padding: 18px 24px 18px 20px; font-size:14.5px; }
+    .swap-fab .bn{ display:inline; }
+  }
+
+  /* Sheet/modal scrim */
+  .scrim{
+    position: fixed; inset: 0; z-index: 70;
+    background: oklch(20% 0.02 270 / .42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  .scrim.open{ opacity: 1; pointer-events: auto; }
+
+  .sheet{
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    background: var(--bg);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -20px 60px -20px rgba(163,177,198,.6);
+    transform: translateY(110%);
+    transition: transform .35s cubic-bezier(.22,.61,.36,1);
+    max-height: 92dvh;
+    overflow: auto;
+  }
+  .sheet.open{ transform: translateY(0); }
+
+  @media (min-width: 640px){
+    .sheet{
+      left: 50%; right: auto; bottom: auto;
+      top: 50%;
+      width: min(460px, 92vw);
+      border-radius: 22px;
+      transform: translate(-50%, calc(-50% + 16px)) scale(.96);
+      opacity: 0;
+      transition: transform .25s ease, opacity .2s ease;
+      max-height: 86dvh;
+    }
+    .sheet.open{ transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+
+  .sheet-grab{
+    width: 44px; height: 5px; border-radius: 999px;
+    background: var(--bg);
+    margin: 10px auto 0;
+    box-shadow: var(--neu-in-sm);
+  }
+  @media (min-width: 640px){ .sheet-grab{ display:none; } }
+
+  .sheet-head{
+    padding: 18px 22px 6px;
+    display:flex; align-items:flex-start; gap: 14px;
+  }
+  .sheet-head .icon{
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--bg); color: var(--accent);
+    display:grid; place-items:center; flex:none;
+    box-shadow: var(--neu-out-xs);
+  }
+  .sheet-head .icon svg{ width:20px; height:20px; }
+  .sheet-title{
+    flex: 1; min-width:0;
+  }
+  .sheet-title h3{
+    margin: 2px 0 4px;
+    font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .sheet-title .bn{
+    margin: 0; color: var(--muted); font-size: 13px; font-weight: 600;
+  }
+  .sheet-close{
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 0; background: var(--bg); color: var(--ink-2);
+    cursor: pointer; display:grid; place-items:center;
+    flex: none;
+    box-shadow: var(--neu-out-xs);
+    transition: box-shadow .18s, color .15s;
+  }
+  .sheet-close:hover{ color: var(--accent); }
+  .sheet-close:active{ box-shadow: var(--neu-in-sm); }
+  .sheet-close svg{ width:16px; height:16px; }
+
+  .sheet-body{ padding: 8px 22px 22px; }
+
+  .field{ display: flex; flex-direction: column; margin-top: 14px; }
+  .field label{
+    font: 600 11.5px/1 "Plus Jakarta Sans";
+    color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .field label .opt{
+    text-transform: none; letter-spacing: 0; color: oklch(70% 0.01 270);
+    font-weight: 500; margin-left: 4px;
+  }
+  .input{
+    display:flex; align-items:center; gap: 10px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bg);
+    padding: 0 16px;
+    box-shadow: var(--neu-in-sm);
+    transition: box-shadow .18s;
+  }
+  .input:focus-within{
+    box-shadow: var(--neu-in-sm), 0 0 0 2px var(--accent);
+  }
+  .input svg{ width: 16px; height:16px; color: var(--muted); flex:none; }
+  .input input{
+    flex: 1; min-width: 0;
+    border: 0; outline: 0; background: transparent;
+    font: 600 15.5px/1 "Plus Jakarta Sans";
+    color: var(--ink); padding: 16px 0;
+    letter-spacing: -0.005em;
+  }
+  .input input::placeholder{ color: oklch(65% 0.012 260); font-weight: 500; }
+
+  .submit{
+    margin-top: 22px; width: 100%;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    padding: 18px 22px;
+    border:0; cursor:pointer;
+    color: var(--accent);
+    font: 800 15px/1 "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    border-radius: 16px;
+    background: var(--bg);
+    box-shadow: var(--neu-out);
+    transition: box-shadow .18s ease, color .15s ease, opacity .15s;
+  }
+  .submit:hover{ color: var(--accent-2); }
+  .submit:active{ box-shadow: var(--neu-in); }
+  .submit:disabled{ opacity: .6; cursor: progress; }
+  .submit svg{ width:18px; height:18px; }
+
+  .sheet-foot{
+    margin-top: 14px;
+    display:flex; align-items:center; justify-content:center; gap: 8px;
+    color: var(--muted); font-size: 12.5px;
+  }
+  .sheet-foot svg{ width:13px; height:13px; }
+
+  /* success state */
+  .success{ display:none; padding: 8px 22px 26px; text-align:center; }
+  .success.show{ display:block; }
+  .check{
+    width: 80px; height: 80px; border-radius: 50%;
+    margin: 8px auto 16px;
+    background: var(--bg); color: var(--call);
+    display:grid; place-items:center;
+    box-shadow: var(--neu-out);
+    animation: pop .35s cubic-bezier(.22,.8,.36,1.2) both;
+  }
+  .check svg{ width: 36px; height: 36px; }
+  @keyframes pop{ from{ transform: scale(.4); opacity:0;} to{ transform: scale(1); opacity:1;} }
+  .success h4{ margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .success p{ margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+  .success .vcf{
+    margin-top: 20px;
+    display:inline-flex; align-items:center; gap: 8px;
+    padding: 14px 20px; border-radius: 14px;
+    background: var(--bg); border: 0;
+    color: var(--accent); font-weight: 800; text-decoration:none; font-size: 13px;
+    letter-spacing: 0.04em;
+    box-shadow: var(--neu-out-sm);
+    transition: box-shadow .18s, color .15s;
+  }
+  .success .vcf:hover{ color: var(--accent-2); }
+  .success .vcf:active{ box-shadow: var(--neu-in-sm); }
+  .success .vcf svg{ width:15px; height:15px; }
+  .success .vcf svg{ width:15px; height:15px; }
+  .success .done{
+    display:block; margin: 14px auto 0;
+    background: transparent; border:0; color: var(--muted);
+    font-size: 13px; cursor: pointer; padding: 6px 10px;
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar removed per design -->
+
+<main class="page">
+  <div class="grid">
+
+    <!-- LEFT: profile -->
+    <aside class="card profile">
+      <div class="avatar-wrap">
+        <div class="avatar" aria-label="Profile photo">
+          <!-- Placeholder per design guidelines: avoid hand-drawn SVG portraits -->
+          <svg class="placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6"/>
+          </svg>
+          <span class="label">PROFILE PHOTO</span>
+          <span class="status-dot" title="Available"></span>
+        </div>
+      </div>
+
+      <div class="identity">
+        <h1 class="name">Ayan Hasan</h1>
+        <p class="role">Web Developer</p>
+      </div>
+
+      <button class="save-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M19 8v6M22 11h-6"/>
+        </svg>
+        Save Contact
+      </button>
+
+      <nav class="socials" aria-label="Social profiles">
+        <a class="soc" href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.4V14h2.7v8h3.4z"/></svg>
+        </a>
+        <a class="soc" href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="soc" href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H4V20h2.94V8.5zM5.47 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM20 20h-2.94v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V20H10.1V8.5h2.83v1.57h.04c.4-.75 1.36-1.55 2.8-1.55 3 0 3.55 1.97 3.55 4.54V20z"/></svg>
+        </a>
+        <a class="soc" href="#" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-6.52 7.45L22 22h-6.78l-4.71-6.16L4.97 22H2.21l6.98-7.97L2 2h6.91l4.27 5.66L18.24 2zm-1.19 18h1.66L7.04 4H5.27l11.78 16z"/></svg>
+        </a>
+        <a class="soc" href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.76C18.2 5 12 5 12 5s-6.2 0-7.84.44A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.76C5.8 19 12 19 12 19s6.2 0 7.84-.44a2.5 2.5 0 0 0 1.76-1.76A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
+        </a>
+        <a class="soc more" href="#" aria-label="More profiles">+4</a>
+      </nav>
+
+      <div class="actions">
+        <button class="action" type="button" aria-label="Share profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>
+          </svg>
+          Share
+        </button>
+        <button class="action" type="button" aria-label="Contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <circle cx="9" cy="11" r="2.2"/>
+            <path d="M5.5 17c.7-1.8 2-2.6 3.5-2.6s2.8.8 3.5 2.6"/>
+            <path d="M15 9h4M15 12h4M15 15h2"/>
+          </svg>
+          Contact
+        </button>
+      </div>
+
+      <!-- Desktop-only Swap Contact promo card -->
+      <button class="swap-card" type="button" id="openSwapDesktop">
+        <span class="swap-card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+          </svg>
+        </span>
+        <span class="swap-card-text">
+          <span class="t">Swap Contact</span>
+          <span class="s">Send Ayan your details — he'll send his back instantly.</span>
+        </span>
+        <span class="swap-card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </span>
+      </button>
+    </aside>
+
+    <!-- RIGHT: content -->
+    <section class="right">
+
+      <!-- Contact grid -->
+      <div class="contact-grid">
+        <a class="ci call" href="tel:+8801901365999">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="k">Mobile</div>
+            <div class="v">+880 1901 365 999</div>
+          </div>
+        </a>
+        <a class="ci email" href="/cdn-cgi/l/email-protection#b7dfd2dbdbd8f7d9d2cfd4d6c5d399d6c7c7">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="k">Email</div>
+            <div class="v"><span class="__cf_email__" data-cfemail="6109040d0d0e210f0419020013054f001111">[email&#160;protected]</span></div>
+          </div>
+        </a>
+        <a class="ci web" href="#">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="k">Website</div>
+            <div class="v">www.nexcard.app</div>
+          </div>
+        </a>
+        <a class="ci loc" href="#">
+          <div class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="k">Location</div>
+            <div class="v">Dhaka-1000, Bangladesh</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- About -->
+      <article class="section about">
+        <div class="quote-mark" aria-hidden="true">”</div>
+        <header class="sec-head">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg>
+          </span>
+          <h2>About</h2>
+        </header>
+        <p>
+          “Hi, I'm a web developer passionate about building clean, functional, and responsive
+          websites. Skilled in HTML, CSS, JavaScript, and modern frameworks, I turn ideas
+          into seamless digital experiences.”
+        </p>
+      </article>
+
+      <!-- Work history -->
+      <article class="section">
+        <header class="sec-head">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+          </span>
+          <h2>Work History</h2>
+        </header>
+
+        <div class="timeline">
+          <div class="job">
+            <div class="rail">
+              <span class="dot"></span>
+              <span class="line"></span>
+            </div>
+            <div class="content">
+              <div class="job-head">
+                <div>
+                  <h3 class="job-title">Web Developer</h3>
+                  <div class="job-org">NexCard</div>
+                </div>
+                <span class="job-date">Jan 2026 — Present</span>
+              </div>
+              <ol class="job-bullets">
+                <li>Build and maintain responsive websites.</li>
+                <li>Collaborate on features and design.</li>
+                <li>Debug and optimize performance.</li>
+                <li>Update and improve functionality.</li>
+                <li>Follow latest web tech trends.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <footer class="footer">
+        <hr />
+        © 2026 · Ayan Hasan
+      </footer>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ Swap Contact ============ -->
+<button class="swap-fab" type="button" id="openSwap" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+  </svg>
+  <span>Swap Contact</span>
+  <span class="bn">· আমার কার্ড শেয়ার করুন</span>
+</button>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetDesc">
+  <div class="sheet-grab"></div>
+
+  <!-- FORM STATE -->
+  <div id="formState">
+    <header class="sheet-head">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7h11l-3-3M17 17H6l3 3"/>
+        </svg>
+      </span>
+      <div class="sheet-title">
+        <h3 id="sheetTitle">Swap contact with Ayan</h3>
+        <p class="bn" id="sheetDesc">আপনার তথ্য দিন — Ayan সাথে সাথে আপনার কার্ড পাবে</p>
+      </div>
+      <button class="sheet-close" id="closeSwap" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <form class="sheet-body" id="swapForm" novalidate>
+      <div class="field">
+        <label for="vname">Your name</label>
+        <div class="input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6"/></svg>
+          <input id="vname" name="name" type="text" autocomplete="name" placeholder="e.g. Sara Khan" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="vphone">Phone number</label>
+        <div class="input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          <input id="vphone" name="phone" type="tel" autocomplete="tel" placeholder="+880 1XXX XXXXXX" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="vemail">Email <span class="opt">(optional)</span></label>
+        <div class="input">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <input id="vemail" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+        </div>
+      </div>
+
+      <button class="submit" type="submit" id="submitBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <span>Send My Contact</span>
+      </button>
+
+      <div class="sheet-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Secured — only Ayan can see your info
+      </div>
+    </form>
+  </div>
+
+  <!-- SUCCESS STATE -->
+  <div class="success" id="successState">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>
+    </div>
+    <h4>Your contact has been sent! ✅</h4>
+    <p>Ayan will reach out soon. Save his card to your phone so you don't lose it.</p>
+    <a class="vcf" href="#" id="vcfDownload" download="Ayan-Hasan.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Download Ayan's contact card (.vcf)
+    </a>
+    <button class="done" type="button" id="doneBtn">Close</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ---- Card owner profile (would come from Supabase row in production) ----
+  const CARD = {
+    owner_id: "ayan-hasan",
+    name: "Ayan Hasan",
+    role: "Web Developer",
+    org:  "NexCard",
+    phone: "+8801901365999",
+    email: "hello@nexcard.app",
+    website: "https://www.nexcard.app"
+  };
+
+  // ---- Mock data layer — swap these two for real Supabase calls ----
+  // await supabase.from('contact_swaps').insert({ card_owner_id, visitor_name, visitor_phone, visitor_email, swapped_at })
+  function saveSwap(row){
+    const key = "nexcard.contact_swaps";
+    const list = JSON.parse(localStorage.getItem(key) || "[]");
+    list.unshift(row);
+    localStorage.setItem(key, JSON.stringify(list));
+    return Promise.resolve({ ok: true });
+  }
+
+  // ---- vCard generator ----
+  function buildVCF(c){
+    return [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `FN:${c.name}`,
+      `N:${c.name.split(" ").slice(-1)[0]};${c.name.split(" ").slice(0,-1).join(" ")};;;`,
+      `ORG:${c.org}`,
+      `TITLE:${c.role}`,
+      `TEL;TYPE=CELL:${c.phone}`,
+      `EMAIL:${c.email}`,
+      `URL:${c.website}`,
+      "END:VCARD"
+    ].join("\n");
+  }
+
+  // ---- Sheet open/close ----
+  const scrim = document.getElementById("scrim");
+  const sheet = document.getElementById("sheet");
+  const formState = document.getElementById("formState");
+  const successState = document.getElementById("successState");
+
+  function openSheet(){
+    // reset to form view every time
+    formState.style.display = "";
+    successState.classList.remove("show");
+    scrim.classList.add("open");
+    sheet.classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(()=>document.getElementById("vname").focus(), 250);
+  }
+  function closeSheet(){
+    scrim.classList.remove("open");
+    sheet.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("openSwap").addEventListener("click", openSheet);
+  document.getElementById("openSwapDesktop").addEventListener("click", openSheet);
+  document.getElementById("closeSwap").addEventListener("click", closeSheet);
+  document.getElementById("doneBtn").addEventListener("click", closeSheet);
+  scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", (e)=>{ if (e.key === "Escape") closeSheet(); });
+
+  // ---- Form submit ----
+  document.getElementById("swapForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const name  = document.getElementById("vname").value.trim();
+    const phone = document.getElementById("vphone").value.trim();
+    const email = document.getElementById("vemail").value.trim();
+
+    if (!name || !phone) return;
+
+    btn.disabled = true;
+    btn.querySelector("span").textContent = "Sending…";
+
+    await saveSwap({
+      card_owner_id: CARD.owner_id,
+      visitor_name: name,
+      visitor_phone: phone,
+      visitor_email: email || null,
+      swapped_at: new Date().toISOString()
+    });
+
+    // success
+    formState.style.display = "none";
+    successState.classList.add("show");
+
+    // prep vcf download
+    const blob = new Blob([buildVCF(CARD)], { type: "text/vcard" });
+    document.getElementById("vcfDownload").href = URL.createObjectURL(blob);
+
+    // reset for next time
+    setTimeout(()=>{
+      btn.disabled = false;
+      btn.querySelector("span").textContent = "Send My Contact";
+      e.target.reset();
+    }, 400);
+  });
+</script>
+
+</body>
+</html>
